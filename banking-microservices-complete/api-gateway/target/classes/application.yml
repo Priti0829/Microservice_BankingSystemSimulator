@@ -1,0 +1,105 @@
+#YML FOR RUN LOCALLY
+#server:
+#  port: 8080
+#
+#spring:
+#  main:
+#    web-application-type: reactive
+#  application:
+#    name: api-gateway
+#  cloud:
+#    gateway:
+#      discovery:
+#        locator:
+#          enabled: true
+#          lower-case-service-id: true
+#      routes:
+#        - id: account
+#          uri: lb://account-service
+#          predicates:
+#            - Path=/api/accounts/**
+#        - id: transaction
+#          uri: lb://transaction-service
+#          predicates:
+#            - Path=/api/transactions/**
+#        - id: notification
+#          uri: lb://notification-service
+#          predicates:
+#            - Path=/api/notifications/**
+#
+#eureka:
+#  client:
+#    service-url:
+#      defaultZone: http://localhost:8761/eureka/
+#    register-with-eureka: true
+#    fetch-registry: true
+#  instance:
+#    prefer-ip-address: true
+#
+#resilience4j:
+#  circuitbreaker:
+#    instances:
+#      accountService:
+#        register-health-indicator: true
+#        sliding-window-type: TIME_BASED
+#        sliding-window-size: 10
+#        minimum-number-of-calls: 5
+#        failure-rate-threshold: 50
+#        wait-duration-in-open-state: 10s
+#
+#      notificationService:
+#        register-health-indicator: true
+#        sliding-window-type: TIME_BASED
+#        sliding-window-size: 10
+#        minimum-number-of-calls: 3
+#        failure-rate-threshold: 50
+#        wait-duration-in-open-state: 5s
+#
+#  retry:
+#    instances:
+#      accountService:
+#        max-attempts: 3
+#        wait-duration: 500ms
+#
+#  timelimiter:
+#    instances:
+#      accountService:
+#        timeout-duration: 5s
+
+
+#YML FOR RUN IN DOCKER
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  main:
+    web-application-type: reactive
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: account
+          uri: lb://account-service
+          predicates:
+            - Path=/api/accounts/**
+        - id: transaction
+          uri: lb://transaction-service
+          predicates:
+            - Path=/api/transactions/**
+        - id: notification
+          uri: lb://notification-service
+          predicates:
+            - Path=/api/notifications/**
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true

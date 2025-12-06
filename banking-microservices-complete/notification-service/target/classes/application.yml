@@ -1,0 +1,36 @@
+#YML FOR RUN LOCALLY
+#server:
+#  port: 8083
+#
+#spring:
+#  application:
+#    name: notification-service
+#
+#eureka:
+#  client:
+#    service-url:
+#      defaultZone: http://localhost:8761/eureka/
+#    register-with-eureka: true
+#    fetch-registry: true
+#  instance:
+#    prefer-ip-address: true   # Use IP instead of hostname to avoid UnknownHostException
+
+
+#YML FOR RUN IN DOCKER
+
+server:
+  port: 8083
+
+spring:
+  application:
+    name: notification-service
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+

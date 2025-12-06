@@ -1,0 +1,61 @@
+#YML FOR RUN LOCALLY
+#server:
+#  port: 8082
+#
+#spring:
+#  application:
+#    name: transaction-service
+#  data:
+#    mongodb:
+#      uri: mongodb://localhost:27017/transactions_db
+#
+#eureka:
+#  client:
+#    service-url:
+#      defaultZone: http://localhost:8761/eureka/
+#    register-with-eureka: true
+#    fetch-registry: true
+#  instance:
+#    prefer-ip-address: true
+#
+#feign:
+#  client:
+#    config:
+#      default:
+#        connectTimeout: 2000
+#        readTimeout: 2000
+
+
+#YML FOR RUN IN DOCKER
+
+server:
+  port: 8082
+
+spring:
+  application:
+    name: transaction-service
+#  data:
+#    mongodb:
+#      host: mongodb-transaction
+#      port: 27017
+#      database: transactions_db
+#      retryWrites: true
+#      serverSelectionTimeout: 30000
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  health:
+    mongo:
+      enabled: true
